@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mini P.E.K.K.A Guide</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    /* this makes the body gradiet and the to bottom part makes it start from the bottom*/
+    background: linear-gradient(to bottom, #1a1a1a, #333);
+    color: white;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    text-align: center;
+    padding: 2.5rem;
+    /* the first three numbers are the percentage of red green and blue and the last one is alpha the amount of visibility*/
+    background: rgba(0,0,0,0.4);
+  }
+  h1 { color: #66ccff; }
+  .container {
+    width: 85%;
+    margin: auto;
+    padding: 1.25rem;
+  }
+  .card {
+    background: rgba(255,255,255,0.08);
+    padding: 1.25rem;
+    margin: 1.25rem 0;
+    border-radius: .75rem;
+  }
+  h2 { color: #80dfff; }
+  button {
+    background: #66ccff;
+    color: black;
+    border: none;
+    padding: .625rem 1.25rem;
+    border-radius: .5rem;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  #result {
+    margin-top: 1.25rem;
+    font-size: 1.25rem;
+    font-weight: bold;
+  }
+  label { display: block; margin: .5rem 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Mini P.E.K.K.A</h1>
+  <p>The Pancake-Loving Robot Warrior!</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>What is Mini P.E.K.K.A?</h2>
+    <p>Mini P.E.K.K.A is a troop in Clash Royale. It costs 4 Elixir and is known for dealing very high damage with each hit. Even though it attacks slowly, it can destroy tanks and towers quickly if ignored.</p>
+  </div>
+
+  <div class="card">
+    <h2>Strengths</h2>
+    <ul>
+      <li>Very high damage.</li>
+      <li>Great against tanks like Giant and Golem.</li>
+      <li>Good health for its cost.</li>
+      <li>Can defend and counterattack.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Weaknesses</h2>
+    <ul>
+      <li>Can only attack one target at a time.</li>
+      <li>Gets distracted by swarms.</li>
+      <li>Slow movement speed.</li>
+      <li>Can be stopped by air troops.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Fun Facts</h2>
+    <ul>
+      <li>Mini P.E.K.K.A loves pancakes.</li>
+      <li>It is a smaller version of P.E.K.K.A.</li>
+      <li>It is one of the strongest 4-Elixir cards in the game.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Mini P.E.K.K.A Quiz</h2>
+
+    <p><strong>1. How much Elixir does Mini P.E.K.K.A cost?</strong></p>
+    <!-- input radio type gives it a clickable circle. Name q1 makes it in the group of question 1 so more then one can't be chosen. Then late in js a/b/c checks if its correct-->
+    <label><input type="radio" name="q1" value="a"> 2</label>
+    <label><input type="radio" name="q1" value="b"> 4</label>
+    <label><input type="radio" name="q1" value="c"> 7</label>
+
+    <p><strong>2. What is Mini P.E.K.K.A best known for?</strong></p>
+    <label><input type="radio" name="q2" value="a"> Flying</label>
+    <label><input type="radio" name="q2" value="b"> Healing</label>
+    <label><input type="radio" name="q2" value="c"> High Damage</label>
+
+    <p><strong>3. What food does Mini P.E.K.K.A love?</strong></p>
+    <label><input type="radio" name="q3" value="a"> Pancakes</label>
+    <label><input type="radio" name="q3" value="b"> Pizza</label>
+    <label><input type="radio" name="q3" value="c"> Burgers</label>
+
+    <br>
+    <button onclick="gradeQuiz()">Check Answers</button>
+    <div id="result"></div>
+  </div>
+
+</div>
+
+<script>
+<!--Funcition is apiece of code that can be reused and plays the action in it's brackets once called for in this case the check answer button. The following is played once the button is clicked. Score is a variable that is being set to 0. Then the if statesmnet uses the  (document.querySelector('input[name="q1"]:checked')?. part of the code to search for the question it si asking for see if it is checked then if it is it will add to the score. Then document.getElementById("result"). finds the empty results box,textContent puts the text into the results box and then uses something that is also used to python displaying the words you got and then the variable score -->
+  function gradeQuiz() {
+  let score = 0;
+
+  if (document.querySelector('input[name="q1"]:checked')?.value === "b") score++;
+  if (document.querySelector('input[name="q2"]:checked')?.value === "c") score++;
+  if (document.querySelector('input[name="q3"]:checked')?.value === "a") score++;
+
+  document.getElementById("result").textContent = "You got " + score + " out of three";
+}
+</script>
+
+</body>
+</html>
